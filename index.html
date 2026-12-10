@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>YES Queensbay Mall iPhone 18 Pro Series Booking</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #0b1120;
+      --yes-pink: #ff007a;
+      --yes-pink-dark: #d90068;
+      --danger: #dc2626;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+
+      /* Status colors */
+      --status-pending-bg: #fef08a;
+      --status-pending-text: #854d0e;
+      --status-pending-border: #fde047;
+
+      --status-cancelled-bg: #fecaca;
+      --status-cancelled-text: #991b1b;
+      --status-cancelled-border: #fca5a5;
+
+      --status-noanswer-bg: #e2e8f0;
+      --status-noanswer-text: #334155;
+      --status-noanswer-border: #cbd5e1;
+
+      --status-waiting-bg: #ffffff;
+      --status-waiting-text: #0f172a;
+      --status-waiting-border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Dark Header matching the tablet mockup */
+    header {
+      background: #0b1120;
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #000;
+      border: 1px solid rgba(255, 0, 122, 0.5);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    .brand span {
+      font-size: 12.5px;
+      color: #94a3b8;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--yes-pink);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--yes-pink-dark); }
+
+    .btn-dark {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-color: #334155;
+    }
+    .btn-dark:hover { background: #334155; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: #f8fafc; }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12.5px;
+      border-radius: 6px;
+    }
+
+    .btn-edit {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .btn-edit:hover { background: #1d4ed8; }
+
+    .btn-delete {
+      background: #dc2626;
+      color: #ffffff;
+    }
+    .btn-delete:hover { background: #b91c1c; }
+
+    /* Main Container */
+    main {
+      padding: 18px 24px;
+      max-width: 1460px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Filter Pills & Search Toolbar matching screenshot */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .stats-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+    }
+
+    .stat-pill.active {
+      background: #1e293b;
+      color: #ffffff;
+      border-color: #1e293b;
+    }
+
+    .pill-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-pending { background: #eab308; }
+    .dot-waiting { background: #94a3b8; }
+    .dot-noanswer { background: #64748b; }
+    .dot-cancelled { background: #ef4444; }
+
+    .pill-count {
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .count-pending { background: #fef08a; color: #854d0e; }
+    .count-waiting { background: #e2e8f0; color: #334155; }
+    .count-noanswer { background: #cbd5e1; color: #1e293b; }
+    .count-cancelled { background: #fecaca; color: #991b1b; }
+
+    .search-box input {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      width: 260px;
+      background: var(--surface-alt);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--yes-pink);
+      background: #fff;
+    }
+
+    /* 2-Row Tablet Form Grid matching the mockup */
+    .form-card {
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .form-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .form-header h2 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .edit-badge {
+      background: #fce7f3;
+      color: #be185d;
+      font-size: 11.5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .booking-form {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px 14px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .field input,
+    .field select {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      color: var(--text);
+      background: #f8fafc;
+      width: 100%;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--yes-pink);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(255, 0, 122, 0.12);
+    }
+
+    .form-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .form-buttons .btn {
+      flex: 1;
+      height: 40px;
+    }
+
+    /* Inline Duplicate Warning Banner */
+    .warning-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 13px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .warning-banner.show {
+      display: flex;
+    }
+
+    /* Data Table Card */
+    .table-card {
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 1040px;
+    }
+
+    thead {
+      background: #f8fafc;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    th {
+      padding: 12px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    th.sortable {
+      cursor: pointer;
+    }
+
+    th.sortable:hover {
+      background: #f1f5f9;
+      color: var(--yes-pink);
+    }
+
+    .sort-icon {
+      font-size: 11px;
+      margin-left: 4px;
+      color: #94a3b8;
+    }
+
+    td {
+      padding: 11px 14px;
+      font-size: 13.5px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr {
+      transition: background-color 0.15s ease;
+    }
+
+    /* Row Status Highlighting */
+    tr.row-pending { background-color: #fef9c3; }
+    tr.row-pending:hover { background-color: #fef08a; }
+
+    tr.row-cancelled { background-color: #fee2e2; }
+    tr.row-cancelled:hover { background-color: #fecaca; }
+
+    tr.row-noanswer { background-color: #f1f5f9; }
+    tr.row-noanswer:hover { background-color: #e2e8f0; }
+
+    tr.row-waiting { background-color: #ffffff; }
+    tr.row-waiting:hover { background-color: #f8fafc; }
+
+    /* Color Swatch Badge */
+    .color-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(0,0,0,0.25);
+      flex-shrink: 0;
+    }
+
+    .swatch-burgundy { background: #6b1d2f; }
+    .swatch-silver { background: #e2e4e6; }
+    .swatch-glacier { background: #93c5fd; }
+    .swatch-black { background: #18181b; }
+
+    .storage-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.07);
+      color: #0f172a;
+    }
+
+    /* Inline Status Dropdown inside Table */
+    .status-select {
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+
+    .status-select.pending {
+      background: var(--status-pending-bg);
+      color: var(--status-pending-text);
+      border-color: var(--status-pending-border);
+    }
+
+    .status-select.cancelled {
+      background: var(--status-cancelled-bg);
+      color: var(--status-cancelled-text);
+      border-color: var(--status-cancelled-border);
+    }
+
+    .status-select.noanswer {
+      background: var(--status-noanswer-bg);
+      color: var(--status-noanswer-text);
+      border-color: var(--status-noanswer-border);
+    }
+
+    .status-select.waiting {
+      background: var(--status-waiting-bg);
+      color: var(--status-waiting-text);
+      border-color: var(--status-waiting-border);
+    }
+
+    /* WhatsApp Chat Button + Messaged Indicator */
+    .wa-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      background: #ffffff;
+      color: #15803d;
+      border: 1px solid #86efac;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .wa-btn:hover {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #16a34a;
+    }
+
+    .wa-sent-tag {
+      font-size: 11px;
+      color: #15803d;
+      font-weight: 600;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 46px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state p {
+      font-size: 15px;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Custom In-App Modals (No native alert/confirm) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 540px;
+      width: 100%;
+      padding: 22px 24px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .modal p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .template-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .template-option {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .template-option:hover,
+    .template-option.selected {
+      border-color: var(--yes-pink);
+      background: #fdf2f8;
+    }
+
+    .template-option strong {
+      display: block;
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .template-option span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .modal textarea {
+      width: 100%;
+      min-height: 84px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .offline-badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ade80;
+      font-weight: 600;
+    }
+
+    .offline-badge.offline {
+      background: rgba(250, 204, 21, 0.2);
+      color: #facc15;
+    }
+
+    @media (max-width: 820px) {
+      .booking-form {
+        grid-template-columns: 1fr 1fr;
+      }
+      .search-box input {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="./icon-192.png" alt="YES Logo" class="brand-logo" />
+      <div>
+        <h1>YES Queensbay Mall iPhone 18 Pro Series Booking</h1>
+        <span>Official Store Booking Tracker • Android Tablet POS</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <span id="networkStatus" class="offline-badge">● Ready Offline</span>
+      <button id="installBtn" class="btn btn-primary" style="display:none;">📲 Install App</button>
+      <button class="btn btn-dark" onclick="exportCSV()">⬇ Export CSV</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Status Filter Pills & Search Bar -->
+    <section class="toolbar">
+      <div class="stats-group" id="filterPills">
+        <button type="button" class="stat-pill active" data-filter="all" onclick="setFilter('all')">
+          All <span class="pill-count" id="countAll" style="background:rgba(255,255,255,0.2);">0</span>
+        </button>
+        <button type="button" class="stat-pill" data-filter="pending" onclick="setFilter('pending')">
+          <span class="pill-dot dot-pending"></span> Pending Pickup <span class="pill-count count-pending" id="countPending">0</span>
+        </button>
+        <button type="button" class="stat-pill" data-filter="waiting" onclick="setFilter('waiting')">
+          <span class="pill-dot dot-waiting"></span> Waiting Stock <span class="pill-count count-waiting" id="countWaiting">0</span>
+        </button>
+        <button type="button" class="stat-pill" data-filter="noanswer" onclick="setFilter('noanswer')">
+          <span class="pill-dot dot-noanswer"></span> No Answer <span class="pill-count count-noanswer" id="countNoAnswer">0</span>
+        </button>
+        <button type="button" class="stat-pill" data-filter="cancelled" onclick="setFilter('cancelled')">
+          <span class="pill-dot dot-cancelled"></span> Cancelled <span class="pill-count count-cancelled" id="countCancelled">0</span>
+        </button>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search name, phone, model..." oninput="renderTable()" />
+      </div>
+    </section>
+
+    <!-- 2-Row Booking Form matching the tablet mockup -->
+    <section class="form-card">
+      <div class="form-header">
+        <h2>
+          <span id="formTitle">New Customer Booking</span>
+          <span id="editBadge" class="edit-badge">Editing Booking</span>
+        </h2>
+      </div>
+
+      <form id="bookingForm" class="booking-form">
+        <input type="hidden" id="editId" />
+
+        <div class="field">
+          <label for="dateInput">Date</label>
+          <input type="date" id="dateInput" required />
+        </div>
+
+        <div class="field">
+          <label for="nameInput">Customer Name</label>
+          <input type="text" id="nameInput" placeholder="Enter customer name" required />
+        </div>
+
+        <div class="field">
+          <label for="modelInput">Phone Model</label>
+          <select id="modelInput" required>
+            <option value="iPhone 18 Pro">iPhone 18 Pro</option>
+            <option value="iPhone 18 ProMax">iPhone 18 ProMax</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="colorInput">Color</label>
+          <select id="colorInput" required>
+            <option value="Burgundy">Burgundy</option>
+            <option value="Silver">Silver</option>
+            <option value="Glacier Blue">Glacier Blue</option>
+            <option value="Black">Black</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="storageInput">Storage</label>
+          <select id="storageInput" required>
+            <option value="256GB">256GB</option>
+            <option value="512GB">512GB</option>
+            <option value="1TB">1TB</option>
+            <option value="2TB">2TB</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="phoneInput">Phone Number</label>
+          <input type="tel" id="phoneInput" placeholder="e.g. 0123456789 or +65..." required />
+        </div>
+
+        <div class="field">
+          <label for="statusInput">Status</label>
+          <select id="statusInput" required>
+            <option value="pending">Pending Pickup</option>
+            <option value="waiting">Waiting Stock</option>
+            <option value="noanswer">No Answer</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <div class="form-buttons">
+          <button type="submit" id="submitBtn" class="btn btn-primary">+ Add Booking</button>
+          <button type="button" id="cancelEditBtn" class="btn btn-outline" style="display:none;" onclick="resetForm()">Cancel</button>
+        </div>
+      </form>
+
+      <!-- Inline Duplicate Warning Banner -->
+      <div id="duplicateBanner" class="warning-banner">
+        <span id="duplicateText"></span>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-sm btn-primary" onclick="confirmDuplicateSave()">Save Anyway</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="dismissDuplicateBanner()">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8-Column Booking Table + Actions -->
+    <section class="table-card">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable" onclick="toggleSort('date')">Date <span id="sort-date" class="sort-icon">▼</span></th>
+              <th class="sortable" onclick="toggleSort('name')">Name <span id="sort-name" class="sort-icon">↕</span></th>
+              <th class="sortable" onclick="toggleSort('model')">Phone Model <span id="sort-model" class="sort-icon">↕</span></th>
+              <th class="sortable" onclick="toggleSort('color')">Color <span id="sort-color" class="sort-icon">↕</span></th>
+              <th class="sortable" onclick="toggleSort('storage')">Storage <span id="sort-storage" class="sort-icon">↕</span></th>
+              <th>Phone Number</th>
+              <th class="sortable" onclick="toggleSort('status')">Status <span id="sort-status" class="sort-icon">↕</span></th>
+              <th>WhatsApp</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookingTableBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="empty-state" style="display:none;">
+        <p>No phone bookings recorded yet</p>
+        <span>Use the form above to log your first customer booking at YES Queensbay Mall.</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom In-App Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal-backdrop" onclick="if(event.target===this) closeDeleteModal()">
+    <div class="modal" style="max-width:420px;">
+      <h3>Delete Booking?</h3>
+      <p id="deleteModalText">Are you sure you want to delete this customer booking? This cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="closeDeleteModal()">Cancel</button>
+        <button type="button" class="btn btn-delete" onclick="confirmDelete()">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Quick Message Template Modal -->
+  <div id="waModal" class="modal-backdrop" onclick="if(event.target===this) closeWaModal()">
+    <div class="modal">
+      <h3>Send WhatsApp Message</h3>
+      <p id="waRecipientLabel">Select a quick template or edit the message before opening WhatsApp:</p>
+
+      <div class="template-list" id="waTemplateList"></div>
+
+      <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:5px;">Message Preview</label>
+      <textarea id="waCustomMessage"></textarea>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="closeWaModal()">Cancel</button>
+        <button type="button" class="btn" style="background:#16a34a; color:#fff;" onclick="launchWhatsApp()">💬 Open WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'yes_qbm_iphone18_bookings_v2';
+    let bookings = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let currentFilter = 'all';
+    let sortField = 'date';
+    let sortDir = 'desc';
+    let pendingEntry = null;
+    let pendingDeleteId = null;
+    let activeWaBookingId = null;
+    let deferredPrompt = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function setTodayDate() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('dateInput').value = today;
+    }
+
+    function normalizePhoneForWa(rawPhone) {
+      let cleaned = (rawPhone || '').trim();
+      if (cleaned.startsWith('+')) {
+        return cleaned.replace(/\D/g, '');
+      }
+      let digits = cleaned.replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('0')) {
+        digits = '60' + digits.substring(1);
+      }
+      return digits;
+    }
+
+    function saveBookings() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+      updateCounts();
+      renderTable();
+    }
+
+    function updateCounts() {
+      document.getElementById('countAll').textContent = bookings.length;
+      document.getElementById('countPending').textContent = bookings.filter(b => b.status === 'pending').length;
+      document.getElementById('countWaiting').textContent = bookings.filter(b => b.status === 'waiting').length;
+      document.getElementById('countNoAnswer').textContent = bookings.filter(b => b.status === 'noanswer').length;
+      document.getElementById('countCancelled').textContent = bookings.filter(b => b.status === 'cancelled').length;
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.stat-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+      });
+      renderTable();
+    }
+
+    function toggleSort(field) {
+      if (sortField === field) {
+        sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        sortField = field;
+        sortDir = field === 'date' ? 'desc' : 'asc';
+      }
+      ['date', 'name', 'model', 'color', 'storage', 'status'].forEach(f => {
+        const el = document.getElementById('sort-' + f);
+        if (!el) return;
+        if (f === sortField) {
+          el.textContent = sortDir === 'asc' ? '▲' : '▼';
+          el.style.color = '#ff007a';
+        } else {
+          el.textContent = '↕';
+          el.style.color = '#94a3b8';
+        }
+      });
+      renderTable();
+    }
+
+    function getColorSwatchClass(color) {
+      switch (color) {
+        case 'Burgundy': return 'swatch-burgundy';
+        case 'Silver': return 'swatch-silver';
+        case 'Glacier Blue': return 'swatch-glacier';
+        case 'Black': return 'swatch-black';
+        default: return 'swatch-silver';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('bookingTableBody');
+      const emptyState = document.getElementById('emptyState');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = bookings.filter(item => {
+        const matchesStatus = currentFilter === 'all' || item.status === currentFilter;
+        const matchesQuery =
+          !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.phone.toLowerCase().includes(query) ||
+          item.model.toLowerCase().includes(query) ||
+          item.color.toLowerCase().includes(query) ||
+          item.storage.toLowerCase().includes(query) ||
+          item.date.includes(query);
+        return matchesStatus && matchesQuery;
+      });
+
+      filtered.sort((a, b) => {
+        const valA = String(a[sortField] || '').toLowerCase();
+        const valB = String(b[sortField] || '').toLowerCase();
+        if (valA < valB) return sortDir === 'asc' ? -1 : 1;
+        if (valA > valB) return sortDir === 'asc' ? 1 : -1;
+        return 0;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      tbody.innerHTML = filtered.map(b => {
+        const sentInfo = b.lastMessaged
+          ? `<span class="wa-sent-tag">✓ Messaged ${escapeHtml(b.lastMessaged)}</span>`
+          : '';
+        return `
+          <tr class="row-${escapeHtml(b.status)}">
+            <td><strong>${escapeHtml(b.date)}</strong></td>
+            <td><strong>${escapeHtml(b.name)}</strong></td>
+            <td>${escapeHtml(b.model)}</td>
+            <td>
+              <span class="color-chip">
+                <span class="swatch ${getColorSwatchClass(b.color)}"></span>
+                ${escapeHtml(b.color)}
+              </span>
+            </td>
+            <td><span class="storage-badge">${escapeHtml(b.storage)}</span></td>
+            <td>${escapeHtml(b.phone)}</td>
+            <td>
+              <select class="status-select ${escapeHtml(b.status)}" onchange="quickChangeStatus('${b.id}', this.value)">
+                <option value="pending" ${b.status === 'pending' ? 'selected' : ''}>Pending Pickup</option>
+                <option value="waiting" ${b.status === 'waiting' ? 'selected' : ''}>Waiting Stock</option>
+                <option value="noanswer" ${b.status === 'noanswer' ? 'selected' : ''}>No Answer</option>
+                <option value="cancelled" ${b.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+              </select>
+            </td>
+            <td>
+              <div class="wa-cell">
+                <button type="button" class="wa-btn" onclick="openWaModal('${b.id}')">💬 Chat</button>
+                ${sentInfo}
+              </div>
+            </td>
+            <td>
+              <div class="row-actions">
+                <button type="button" class="btn btn-sm btn-edit" onclick="editBooking('${b.id}')">Edit</button>
+                <button type="button" class="btn btn-sm btn-delete" onclick="openDeleteModal('${b.id}')">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editId').value;
+      const existingItem = editId ? bookings.find(b => b.id === editId) : null;
+
+      const entry = {
+        id: editId || Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        date: document.getElementById('dateInput').value,
+        name: document.getElementById('nameInput').value.trim(),
+        model: document.getElementById('modelInput').value,
+        color: document.getElementById('colorInput').value,
+        storage: document.getElementById('storageInput').value,
+        phone: document.getElementById('phoneInput').value.trim(),
+        status: document.getElementById('statusInput').value,
+        lastMessaged: existingItem ? existingItem.lastMessaged : ''
+      };
+
+      // Duplicate check (same normalized phone number & model, excluding self when editing)
+      const normNewPhone = normalizePhoneForWa(entry.phone);
+      const duplicate = bookings.find(
+        b => b.id !== editId && normalizePhoneForWa(b.phone) === normNewPhone && b.model === entry.model && b.status !== 'cancelled'
+      );
+
+      if (duplicate) {
+        pendingEntry = entry;
+        document.getElementById('duplicateText').textContent =
+          `Duplicate Alert: ${duplicate.name} (${duplicate.phone}) already has an active booking for ${duplicate.model} (${duplicate.color}, ${duplicate.storage}) on ${duplicate.date}.`;
+        document.getElementById('duplicateBanner').classList.add('show');
+        return;
+      }
+
+      commitEntry(entry);
+    });
+
+    function confirmDuplicateSave() {
+      if (!pendingEntry) return;
+      commitEntry(pendingEntry);
+      dismissDuplicateBanner();
+    }
+
+    function dismissDuplicateBanner() {
+      pendingEntry = null;
+      document.getElementById('duplicateBanner').classList.remove('show');
+    }
+
+    function commitEntry(entry) {
+      const idx = bookings.findIndex(b => b.id === entry.id);
+      if (idx !== -1) {
+        bookings[idx] = entry;
+        showToast('Booking updated');
+      } else {
+        bookings.unshift(entry);
+        showToast('New booking added');
+      }
+      saveBookings();
+      resetForm();
+    }
+
+    function editBooking(id) {
+      const item = bookings.find(b => b.id === id);
+      if (!item) return;
+      dismissDuplicateBanner();
+      document.getElementById('editId').value = item.id;
+      document.getElementById('dateInput').value = item.date;
+      document.getElementById('nameInput').value = item.name;
+      document.getElementById('modelInput').value = item.model;
+      document.getElementById('colorInput').value = item.color;
+      document.getElementById('storageInput').value = item.storage;
+      document.getElementById('phoneInput').value = item.phone;
+      document.getElementById('statusInput').value = item.status;
+
+      document.getElementById('formTitle').textContent = 'Edit Customer Booking';
+      document.getElementById('editBadge').style.display = 'inline-block';
+      document.getElementById('submitBtn').textContent = 'Save Changes';
+      document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetForm() {
+      document.getElementById('bookingForm').reset();
+      document.getElementById('editId').value = '';
+      dismissDuplicateBanner();
+      setTodayDate();
+      document.getElementById('formTitle').textContent = 'New Customer Booking';
+      document.getElementById('editBadge').style.display = 'none';
+      document.getElementById('submitBtn').textContent = '+ Add Booking';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+    }
+
+    function quickChangeStatus(id, newStatus) {
+      const item = bookings.find(b => b.id === id);
+      if (!item) return;
+      item.status = newStatus;
+      saveBookings();
+      showToast(`Status updated to ${newStatus}`);
+    }
+
+    // Custom In-App Delete Confirmation
+    function openDeleteModal(id) {
+      const item = bookings.find(b => b.id === id);
+      if (!item) return;
+      pendingDeleteId = id;
+      document.getElementById('deleteModalText').textContent =
+        `Delete booking for "${item.name}" (${item.model} - ${item.color}, ${item.storage})?`;
+      document.getElementById('deleteModal').classList.add('open');
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteId = null;
+      document.getElementById('deleteModal').classList.remove('open');
+    }
+
+    function confirmDelete() {
+      if (!pendingDeleteId) return;
+      bookings = bookings.filter(b => b.id !== pendingDeleteId);
+      if (document.getElementById('editId').value === pendingDeleteId) resetForm();
+      saveBookings();
+      closeDeleteModal();
+      showToast('Booking deleted');
+    }
+
+    // WhatsApp Template Picker & Sent Timestamp Tracker
+    function openWaModal(id) {
+      const item = bookings.find(b => b.id === id);
+      if (!item) return;
+      activeWaBookingId = id;
+
+      document.getElementById('waRecipientLabel').textContent =
+        `Messaging ${item.name} (${item.phone}) • ${item.model} (${item.color}, ${item.storage})`;
+
+      const templates = [
+        {
+          title: '📦 Stock Ready for Pickup',
+          text: `Hi ${item.name}, good news from YES Queensbay Mall! Your reserved ${item.model} (${item.color}, ${item.storage}) is now ready for pickup. Please let us know when you can drop by.`
+        },
+        {
+          title: '✅ Booking Confirmation',
+          text: `Hi ${item.name}, thank you for booking your ${item.model} (${item.color}, ${item.storage}) with YES Queensbay Mall. We will notify you as soon as your unit arrives!`
+        },
+        {
+          title: '📞 Tried Calling - No Answer',
+          text: `Hi ${item.name}, we tried calling you from YES Queensbay Mall regarding your ${item.model} (${item.color}, ${item.storage}) booking. Please reply when you're free.`
+        },
+        {
+          title: '⏳ Stock Update / Still Waiting',
+          text: `Hi ${item.name}, quick update from YES Queensbay Mall: your ${item.model} (${item.color}, ${item.storage}) is still on our priority allocation list. We will update you shortly.`
+        }
+      ];
+
+      const listEl = document.getElementById('waTemplateList');
+      listEl.innerHTML = templates.map((tpl, idx) => `
+        <button type="button" class="template-option ${idx === 0 ? 'selected' : ''}" onclick="selectWaTemplate(this, ${idx})">
+          <strong>${tpl.title}</strong>
+          <span>${escapeHtml(tpl.text)}</span>
+        </button>
+      `).join('');
+
+      listEl._templates = templates;
+      document.getElementById('waCustomMessage').value = templates[0].text;
+      document.getElementById('waModal').classList.add('open');
+    }
+
+    function selectWaTemplate(btnEl, index) {
+      const listEl = document.getElementById('waTemplateList');
+      listEl.querySelectorAll('.template-option').forEach(el => el.classList.remove('selected'));
+      btnEl.classList.add('selected');
+      document.getElementById('waCustomMessage').value = listEl._templates[index].text;
+    }
+
+    function closeWaModal() {
+      activeWaBookingId = null;
+      document.getElementById('waModal').classList.remove('open');
+    }
+
+    function launchWhatsApp() {
+      const item = bookings.find(b => b.id === activeWaBookingId);
+      if (!item) return;
+      const digits = normalizePhoneForWa(item.phone);
+      if (!digits) {
+        showToast('Invalid phone number');
+        return;
+      }
+      const text = encodeURIComponent(document.getElementById('waCustomMessage').value.trim());
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      item.lastMessaged = timeStr;
+      saveBookings();
+      closeWaModal();
+      window.open(`https://wa.me/${digits}?text=${text}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function exportCSV() {
+      const headers = ['Date', 'Name', 'Phone Model', 'Color', 'Storage', 'Phone Number', 'Status', 'Last WhatsApp'];
+      const statusLabels = {
+        pending: 'Pending Pickup',
+        waiting: 'Waiting Stock',
+        noanswer: 'No Answer',
+        cancelled: 'Cancelled'
+      };
+      const rows = bookings.map(b => [
+        b.date,
+        `"${b.name.replace(/"/g, '""')}"`,
+        b.model,
+        b.color,
+        b.storage,
+        `"${b.phone}"`,
+        statusLabels[b.status] || b.status,
+        b.lastMessaged || ''
+      ]);
+      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('
+');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `YES-QBM-iPhone18-Bookings-${new Date().toISOString().slice(0,10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('CSV exported');
+    }
+
+    // Service Worker Registration
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Android Chrome Install Prompt
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const installBtn = document.getElementById('installBtn');
+      installBtn.style.display = 'inline-flex';
+      installBtn.onclick = async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.style.display = 'none';
+      };
+    });
+
+    function updateOnlineStatus() {
+      const badge = document.getElementById('networkStatus');
+      if (navigator.onLine) {
+        badge.textContent = '● Online & Synced Locally';
+        badge.classList.remove('offline');
+      } else {
+        badge.textContent = '● Offline Mode';
+        badge.classList.add('offline');
+      }
+    }
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+
+    // Init
+    setTodayDate();
+    updateCounts();
+    renderTable();
+    updateOnlineStatus();
+  </script>
+</body>
+</html>
